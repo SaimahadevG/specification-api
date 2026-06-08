@@ -8,6 +8,7 @@ import org.springframework.data.domain.Sort;
 import org.springframework.data.jpa.domain.Specification;
 import org.springframework.stereotype.Service;
 
+import com.specification.entites.AppointmentEntity;
 import com.specification.entites.DoctorEntity;
 import com.specification.repositories.DoctorRepository;
 import com.specification.requestdtos.DoctorFilterRequest;
@@ -41,5 +42,17 @@ public class DoctorService {
 		Sort sort = sortDir.equalsIgnoreCase("desc") ? Sort.by(sortBy).descending() : Sort.by(sortBy).ascending();
 
 		return doctorRepo.findAll(spec, sort);
+	}
+
+	public DoctorEntity fetchDetails(Integer id) {
+
+		 DoctorEntity docEntity = doctorRepo.findById(Long.valueOf(id)).orElseThrow(() -> new RuntimeException("no doc found"));
+		 for(AppointmentEntity doc:docEntity.getAppointments())
+		 {
+			 System.out.println(doc.getPatientName());
+		 }
+		 System.out.println(docEntity.getDepartment().getLocation());
+		 System.out.println(docEntity.getAddress().getCity());
+		 return docEntity;
 	}
 }
